@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Grid — Complete Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,500;0,700;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F5F2ED;
+    --surface: #FFFDF9;
+    --surface2: #F0EDE6;
+    --border: #DDD9D0;
+    --text: #1A1714;
+    --text-muted: #6B6560;
+    --text-faint: #A09A93;
+    --accent: #2D5016;
+    --accent-light: #E8F0DF;
+    --accent2: #7C3A0E;
+    --accent2-light: #F5E8DF;
+
+    --blue: #1B3A6B;   --blue-light: #DCE8F5;
+    --teal: #0D5C4A;   --teal-light: #D4EDE6;
+    --purple: #3D2870; --purple-light: #EAE5F8;
+    --coral: #8C2E0A;  --coral-light: #F7E5DC;
+    --amber: #7A4A00;  --amber-light: #FDF0D5;
+    --green: #2A5B0C;  --green-light: #E2F0D5;
+    --pink: #7A1A4A;   --pink-light: #F5DDE9;
+
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 52px;
+    overflow-x: auto;
+  }
+  nav .logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--text);
+    white-space: nowrap;
+    margin-right: 2.5rem;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  nav a {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0 12px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  nav a:hover { color: var(--text); border-bottom-color: var(--border); }
+  nav a.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
+
+  /* HERO */
+  .hero {
+    padding: 5rem 2rem 3.5rem;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .hero-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero p {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  /* MAIN LAYOUT */
+  .page-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+
+  /* SECTION TITLES */
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.4rem;
+  }
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 2rem;
+  }
+  section { margin-bottom: 4rem; }
+
+  /* PROPERTY CARD */
+  .prop-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+  }
+  .prop-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem 1rem;
+    flex-wrap: wrap;
+  }
+  .prop-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .prop-info { flex: 1; min-width: 200px; }
+  .prop-desc-text {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+  .prop-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .val-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--surface2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  /* CODE BLOCK */
+  .code-block {
+    border-top: 1px solid var(--border);
+    background: #1E1C1A;
+    padding: 1rem 1.5rem;
+    position: relative;
+  }
+  .code-block pre {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #C8C0B4;
+    overflow-x: auto;
+  }
+  .code-block .ck-selector { color: #E8A87C; }
+  .code-block .ck-prop    { color: #7FBFCA; }
+  .code-block .ck-val     { color: #A8D08D; }
+  .code-block .ck-comment { color: #6B6560; font-style: italic; }
+  .code-block .ck-num     { color: #F0C67A; }
+  .code-block .ck-unit    { color: #C898E0; }
+
+  .copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+    color: #6B6560;
+    background: #2A2825;
+    border: 1px solid #3A3835;
+    border-radius: 5px;
+    padding: 3px 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { background: #333;  color: #C8C0B4; }
+  .copy-btn.copied { color: #A8D08D; border-color: #4A6A3A; }
+
+  /* LIVE DEMO */
+  .demo-block {
+    border-top: 1px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    background: var(--surface2);
+  }
+  .demo-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 10px;
+  }
+  .grid-preview {
+    display: grid;
+    gap: 5px;
+  }
+  .gp-cell {
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    min-height: 32px;
+    padding: 4px 6px;
+    text-align: center;
+  }
+  .c-a { background: #D8D2F5; color: #3D2870; }
+  .c-b { background: #C4E8D8; color: #0D5C4A; }
+  .c-c { background: #F5D5C0; color: #8C2E0A; }
+  .c-d { background: #C8DCF0; color: #1B3A6B; }
+  .c-e { background: #FDE8BE; color: #7A4A00; }
+  .c-f { background: #D5EABC; color: #2A5B0C; }
+  .c-g { background: #EDD5E4; color: #7A1A4A; }
+
+  /* FR UNIT VISUAL */
+  .fr-bar {
+    display: flex;
+    gap: 3px;
+    height: 38px;
+    border-radius: 7px;
+    overflow: hidden;
+  }
+  .fr-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    transition: flex 0.4s;
+  }
+
+  /* ALIGN DEMO */
+  .align-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .align-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px;
+    min-height: 64px;
+  }
+  .align-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-faint);
+    margin-bottom: 6px;
+  }
+  .align-inner-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3px;
+    height: 36px;
+  }
+  .align-inner-grid .gp-cell { font-size: 9px; min-height: 0; height: 100%; }
+
+  /* AREAS DEMO */
+  .areas-demo {
+    display: grid;
+    grid-template-areas: "hd hd" "sb mn" "ft ft";
+    grid-template-columns: 120px 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 5px;
+  }
+
+  /* TABS */
+  .tab-row { display: flex; gap: 4px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .tab-btn {
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { background: var(--surface2); color: var(--text); }
+  .tab-btn.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* SPAN INTERACTIVE */
+  .span-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+  .span-controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  .span-controls label { font-size: 13px; color: var(--text-muted); }
+  .span-controls input[type=range] { width: 100px; }
+  .span-controls span { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--text); min-width: 20px; }
+
+  /* CHEATSHEET PILL ROW */
+  .cheat-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .cheat-row:last-child { border-bottom: none; }
+  .cheat-prop {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 5px;
+    white-space: nowrap;
+    min-width: 190px;
+  }
+  .cheat-arrow { color: var(--text-faint); font-size: 14px; padding-top: 3px; }
+  .cheat-vals { display: flex; flex-wrap: wrap; gap: 5px; }
+  .cheat-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: var(--surface2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  /* DIVIDER */
+  hr { border: none; border-top: 1px solid var(--border); margin: 3.5rem 0; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .page-wrap, .hero { padding-left: 1rem; padding-right: 1rem; }
+    .prop-header { flex-direction: column; }
+    .align-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top">grid.css</a>
+  <a href="#container" class="active">Container</a>
+  <a href="#items">Items</a>
+  <a href="#fr-unit">fr unit</a>
+  <a href="#areas">Template areas</a>
+  <a href="#interactive">Interactive</a>
+  <a href="#cheatsheet">Cheatsheet</a>
+</nav>
+
+<div class="hero" id="top">
+  <div class="hero-tag">CSS Reference</div>
+  <h1>Display <em>Grid</em><br>Complete Reference</h1>
+  <p>Everything you need to remember after Grid Garden — with live demos and copy-ready syntax for every property.</p>
+</div>
+
+<div class="page-wrap">
+
+  <!-- CONTAINER -->
+  <section id="container">
+    <div class="section-label">01 — Container properties</div>
+    <h2 class="section-title">Define the grid</h2>
+    <p class="section-desc">Set these on the parent element with <code style="font-family:'DM Mono',monospace;font-size:13px;background:var(--surface2);padding:2px 7px;border-radius:4px;">display: grid</code>.</p>
+
+    <!-- grid-template-columns -->
+    <div class="prop-card">
+      <div class="prop-header">
+        <div class="prop-badge" style="background:var(--blue-light);color:var(--blue);">grid-template-columns</div>
+        <div class="prop-info">
+          <div class="prop-desc-text">Defines the number and width of columns. Each value = one column.</div>
+          <div class="prop-values">
+            <span class="val-badge">px</span>
+            <span class="val-badge">fr</span>
+            <span class="val-badge">%</span>
+            <span class="val-badge">auto</span>
+            <span class="val-badge">minmax()</span>
+            <span class="val-badge">repeat()</span>
+          </div>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="demo-label">Live preview</div>
+        <div class="tab-row">
+          <button class="tab-btn active" onclick="switchTab(this,'gtc')">repeat(3, 1fr)</button>
+          <button class="tab-btn" onclick="switchTab(this,'gtc')">200px 1fr 1fr</button>
+          <button class="tab-btn" onclick="switchTab(this,'gtc')">auto 1fr auto</button>
+          <button class="tab-btn" onclick="switchTab(this,'gtc')">repeat(4, minmax(60px,1fr))</button>
+        </div>
+        <div id="gtc-preview" class="grid-preview" style="grid-template-columns: repeat(3,1fr);">
+          <div class="gp-cell c-a">A</div><div class="gp-cell c-b">B</div><div class="gp-cell c-c">C</div>
+          <div class="gp-cell c-d">D</div><div class="gp-cell c-e">E</div><div class="gp-cell c-f">F</div>
+        </div>
+      </div>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        <pre id="gtc-code"><span class="ck-selector">.container</span> {
+  <span class="ck-prop">display</span>: <span class="ck-val">grid</span>;
+  <span class="ck-prop">grid-template-columns</span>: <span class="ck-val">repeat(<span class="ck-num">3</span>, <span class="ck-num">1</span><span class="ck-unit">fr</span>)</span>; <span class="ck-comment">/* 3 equal columns */</span>
+}</pre>
+      </div>
+    </div>
+
+    <!-- grid-template-rows -->
+    <div class="prop-card">
+      <div class="prop-header">
+        <div class="prop-badge" style="background:var(--blue-light);color:var(--blue);">grid-template-rows</div>
+        <div class="prop-info">
+          <div class="prop-desc-text">Defines the height of each row explicitly. Extra rows are implicit (use <code style="font-family:'DM Mono',monospace;font-size:12px;">grid-auto-rows</code> for those).</div>
+          <div class="prop-values">
+            <span class="val-badge">px</span>
+            <span class="val-badge">fr</span>
+            <span class="val-badge">auto</span>
+            <span class="val-badge">repeat()</span>
+          </div>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="demo-label">Live preview — 80px first row, auto second row</div>
+        <div class="grid-preview" style="grid-template-columns: repeat(3,1fr); grid-template-rows: 80px auto;">
+          <div class="gp-cell c-a" style="min-height:0;height:100%;">A</div>
+          <div class="gp-cell c-b" style="min-height:0;height:100%;">B</div>
+          <div class="gp-cell c-c" style="min-height:0;height:100%;">C</div>
+          <div class="gp-cell c-d">D</div>
+          <div class="gp-cell c-e">E</div>
+          <div class="gp-cell c-f">F</div>
+        </div>
+      </div>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        <pre><span class="ck-selector">.container</span> {
+  <span class="ck-prop">display</span>: <span class="ck-val">grid</span>;
+  <span class="ck-prop">grid-template-columns</span>: <span class="ck-val">repeat(<span class="ck-num">3</span>, <span class="ck-num">1</span><span class="ck-unit">fr</span>)</span>;
+  <span class="ck-prop">grid-template-rows</span>: <span class="ck-num">80</span><span class="ck-unit">px</span> <span class="ck-val">auto</span>; <span class="ck-comment">/* tall first row, auto second */</span>
+}</pre>
+      </div>
+    </div>
+
+    <!-- gap -->
+    <div class="prop-card">
+      <div class="prop-header">
+        <div class="prop-badge" style="background:var(--teal-light);color:var(--teal);">gap</div>
+        <div class="prop-info">
+          <div class="prop-desc-text">Space between cells. One value = same row and column gap. Two values = <code style="font-family:'DM Mono',monospace;font-size:12px;">row-gap column-gap</code>.</div>
+          <div class="prop-values">
+            <span class="val-badge">px</span>
+            <span class="val-badge">rem</span>
+            <span class="val-badge">%</span>
+          </div>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="demo-label">Live preview</div>
+        <div class="tab-row">
+          <button class="tab-btn active" onclick="switchGap(this,'6px')">6px</button>
+          <button class="tab-btn" onclick="switchGap(this,'16px')">16px</button>
+          <button class="tab-btn" onclick="switchGap(this,'4px 24px')">4px 24px</button>
+          <button class="tab-btn" onclick="switchGap(this,'0px')">0px</button>
+        </div>
+        <div id="gap-preview" class="grid-preview" style="grid-template-columns: repeat(3,1fr); gap: 6px;">
+          <div class="gp-cell c-a">A</div><div class="gp-cell c-b">B</div><div class="gp-cell c-c">C</div>
+          <div class="gp-cell c-d">D</div><div class="gp-cell c-e">E</div><div class="gp-cell c-f">F</div>
+        </div>
+      </div>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        <pre><span class="ck-selector">.container</span> {
+  <span class="ck-prop">display</span>: <span class="ck-val">grid</span>;
+  <span class="ck-prop">grid-template-columns</span>: <span class="ck-val">repeat(<span class="ck-num">3</span>, <span class="ck-num">1</span><span class="ck-unit">fr</span>)</span>;
+  <span class="ck-prop">gap</span>: <span class="ck-num">16</span><span class="ck-unit">px</span>;          <span class="ck-comment">/* same for rows and columns */</span>
+  <span class="ck-prop">gap</span>: <span class="ck-num">8</span><span class="ck-unit">px</span> <span class="ck-num">24</span><span class="ck-unit">px</span>;     <span class="ck-comment">/* row-gap column-gap */</span>
+}</pre>
+      </div>
+    </div>
+
+    <!-- justify-items / align-items -->
+    <div class="prop-card">
+      <div class="prop-header">
+        <div class="prop-badge" style="background:var(--coral-light);color:var(--coral);">justify-items</div>
+        <div class="prop-info">
+          <div class="prop-desc-text">Aligns all items <strong>horizontally</strong> inside their cells. <code style="font-family:'DM Mono',monospace;font-size:12px;">align-items</code> does the same vertically.</div>
+          <div class="prop-values">
+            <span class="val-badge">start</span>
+            <span class="val-badge">end</span>
+            <span class="val-badge">center</span>
+            <span class="val-badge">stretch</span>
+          </div>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="demo-label">justify-items values</div>
+        <div class="align-grid">
+          <div class="align-box">
+            <div class="align-name">start</div>
+            <div class="align-inner-grid" style="justify-items:start;">
+              <div class="gp-cell c-a" style="width:70%;height:100%;">A</div>
+              <div class="gp-cell c-b" style="width:70%;height:100%;">B</div>
+              <div class="gp-cell c-c" style="width:70%;height:100%;">C</div>
+            </div>
+          </div>
+          <div class="align-box">
+            <div class="align-name">center</div>
+            <div class="align-inner-grid" style="justify-items:center;">
+              <div class="gp-cell c-a" style="width:70%;height:100%;">A</div>
+              <div class="gp-cell c-b" style="width:70%;height:100%;">B</div>
+              <div class="gp-cell c-c" style="width:70%;height:100%;">C</div>
+            </div>
+          </div>
+          <div class="align-box">
+            <div class="align-name">end</div>
+            <div class="align-inner-grid" style="justify-items:end;">
+              <div class="gp-cell c-a" style="width:70%;height:100%;">A</div>
+              <div class="gp-cell c-b" style="width:70%;height:100%;">B</div>
+              <div class="gp-cell c-c" style="width:70%;height:100%;">C</div>
+            </div>
+          </div>
+          <div class="align-box">
+            <div class="align-name">stretch (default)</div>
+            <div class="align-inner-grid" style="justify-items:stretch;">
+              <div class="gp-cell c-a" style="height:100%;">A</div>
+              <div class="gp-cell c-b" style="height:100%;">B</div>
+              <div class="gp-cell c-c" style="height:100%;">C</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        <pre><span class="ck-selector">.container</span> {
+  <span class="ck-prop">display</span>: <span class="ck-val">grid</span>;
+  <span class="ck-prop">justify-items</span>: <span class="ck-val">center</span>; <span class="ck-comment">/* horizontal alignment of all cells */</span>
+  <span class="ck-prop">align-items</span>: <span class="ck-val">center</span>;  <span class="ck-comment">/* vertical alignment of all cells */</span>
+  <span class="ck-comment">/* shorthand: */</span>
+  <span class="ck-prop">place-items</span>: <span class="ck-val">center</span>;   <span class="ck-comment">/* align-items justify-items */</span>
+}</pre>
+      </div>
+    </div>
+
+    <!-- justify-content / align-content -->
+    <div class="prop-card">
+      <div class="prop-header">
+        <div class="prop-badge" style="background:var(--amber-light);color:var(--amber);">justify-content</div>
+        <div class="prop-info">
+          <div class="prop-desc-text">Aligns the entire grid <strong>horizontally</strong> inside the container — only visible when the grid is smaller than the container. <code style="font-family:'DM Mono',monospace;font-size:12px;">align-content</code> does the same vertically.</div>
+          <div class="prop-values">
+            <span class="val-badge">start</span>
+            <span class="val-badge">center</span>
+            <span class="val-badge">end</span>
+            <span class="val-badge">space-between</span>
+            <span class="val-badge">space-around</span>
+            <span class="val-badge">space-evenly</span>
+          </div>
+        </div>
+      </div>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        <pre><span class="ck-selector">.container</span> {
+  <span class="ck-prop">display</span>: <span class="ck-val">grid</span>;
+  <span class="ck-prop">grid-template-columns</span>: <span class="ck-val">repeat(<span class="ck-num">3</span>, <span class="ck-num">100</span><span class="ck-unit">px</span>)</span>; <span class="ck-comment">/* fixed-width columns */</span>
+  <span class="ck-prop">justify-content</span>: <span class="ck-val">space-between</span>;          <span class="ck-comment">/* spread the grid horizontally */</span>
+  <span class="ck-prop">align-content</span>: <span class="ck-val">center</span>;                   <span class="ck-comment">/* center the grid vertically */</span>
+  <span class="ck-comment">/* shorthand: */</span>
+  <span class="ck-prop">place-content</span>: <span class="ck-val">center space-between</span>;
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ITEMS -->
+  <section id="items">
+    <div class="section-label">02 — Item properties</div>
+    <h2 class="section-title">Place and span children</h2>
+    <p class="section-desc">Set these on the child elements to control where they sit and how many cells they span.</p>
+
+    <!-- grid-column -->
+    <div class="prop-card">
+      <div class="prop-header">
+        <div class="prop-badge" style="background:var(--green-light);color:var(--green);">grid-column</div>
+        <div class="prop-info">
+          <div class="prop-desc-text">Shorthand for <code style="font-family:'DM Mono',monospace;font-size:12px;">grid-column-start / grid-column-end</code>. Use line numbers (start at 1) or <code style="font-family:'DM Mono',monospace;font-size:12px;">span N</code>. Negative values count from the end.</div>
+          <div class="prop-values">
+            <span class="val-badge">1 / 3</span>
+            <span class="val-badge">2 / span 2</span>
+            <span class="val-badge">1 / -1</span>
+            <span class="val-badge">span 3</span>
+          </div>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="demo-label">Item A spans columns 1–3 (grid-column: 1 / span 3)</div>
+        <div class="grid-preview" style="grid-template-columns: repeat(4,1fr);">
+          <div class="gp-cell c-a" style="grid-column: 1 / span 3;">A (col 1–3)</div>
+          <div class="gp-cell c-b">B</div>
+          <div class="gp-cell c-c">C</div>
+          <div class="gp-cell c-d">D</div>
+          <div class="gp-cell c-e">E</div>
+          <div class="gp-cell c-f">F</div>
+        </div>
+      </div>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        <pre><span class="ck-selector">.item-a</span> {
+  <span class="ck-prop">grid-column</span>: <span class="ck-num">1</span> / <span class="ck-num">3</span>;        <span class="ck-comment">/* from line 1 to line 3 */</span>
+  <span class="ck-prop">grid-column</span>: <span class="ck-num">2</span> / span <span class="ck-num">2</span>;  <span class="ck-comment">/* start at 2, span 2 columns */</span>
+  <span class="ck-prop">grid-column</span>: <span class="ck-num">1</span> / <span class="ck-num">-1</span>;       <span class="ck-comment">/* full width, no matter how many cols */</span>
+}</pre>
+      </div>
+    </div>
+
+    <!-- grid-row -->
+    <div class="prop-card">
+      <div class="prop-header">
+        <div class="prop-badge" style="background:var(--green-light);color:var(--green);">grid-row</div>
+        <div class="prop-info">
+          <div class="prop-desc-text">Same as <code style="font-family:'DM Mono',monospace;font-size:12px;">grid-column</code> but for rows. Combined with <code style="font-family:'DM Mono',monospace;font-size:12px;">grid-column</code> you can place any item anywhere.</div>
+          <div class="prop-values">
+            <span class="val-badge">1 / 3</span>
+            <span class="val-badge">2 / span 2</span>
+            <span class="val-badge">1 / -1</span>
+          </div>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="demo-label">Item A spans rows 1–3 (grid-row: 1 / span 3)</div>
+        <div class="grid-preview" style="grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(3,44px);">
+          <div class="gp-cell c-a" style="grid-row: 1 / span 3; height:100%;">A</div>
+          <div class="gp-cell c-b">B</div><div class="gp-cell c-c">C</div>
+          <div class="gp-cell c-d">D</div><div class="gp-cell c-e">E</div>
+          <div class="gp-cell c-f">F</div><div class="gp-cell c-g">G</div>
+        </div>
+      </div>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        <pre><span class="ck-selector">.item-a</span> {
+  <span class="ck-prop">grid-column</span>: <span class="ck-num">1</span>;             <span class="ck-comment">/* first column */</span>
+  <span class="ck-prop">grid-row</span>: <span class="ck-num">1</span> / span <span class="ck-num">3</span>;    <span class="ck-comment">/* span 3 rows */</span>
+}</pre>
+      </div>
+    </div>
+
+    <!-- justify-self / align-self -->
+    <div class="prop-card">
+      <div class="prop-header">
+        <div class="prop-badge" style="background:var(--pink-light);color:var(--pink);">justify-self</div>
+        <div class="prop-info">
+          <div class="prop-desc-text">Overrides <code style="font-family:'DM Mono',monospace;font-size:12px;">justify-items</code> for a single item horizontally. <code style="font-family:'DM Mono',monospace;font-size:12px;">align-self</code> does it vertically.</div>
+          <div class="prop-values">
+            <span class="val-badge">start</span>
+            <span class="val-badge">end</span>
+            <span class="val-badge">center</span>
+            <span class="val-badge">stretch</span>
+          </div>
+        </div>
+      </div>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        <pre><span class="ck-selector">.item-special</span> {
+  <span class="ck-prop">justify-self</span>: <span class="ck-val">center</span>; <span class="ck-comment">/* only this item is centered horizontally */</span>
+  <span class="ck-prop">align-self</span>: <span class="ck-val">end</span>;     <span class="ck-comment">/* and pushed to the bottom of its cell */</span>
+  <span class="ck-comment">/* shorthand: */</span>
+  <span class="ck-prop">place-self</span>: <span class="ck-val">end center</span>;
+}</pre>
+      </div>
+    </div>
+
+    <!-- order -->
+    <div class="prop-card">
+      <div class="prop-header">
+        <div class="prop-badge" style="background:var(--blue-light);color:var(--blue);">order</div>
+        <div class="prop-info">
+          <div class="prop-desc-text">Changes visual rendering order without altering the HTML structure. Default is <code style="font-family:'DM Mono',monospace;font-size:12px;">0</code> — lower numbers appear first.</div>
+          <div class="prop-values">
+            <span class="val-badge">-1</span>
+            <span class="val-badge">0</span>
+            <span class="val-badge">1</span>
+            <span class="val-badge">2</span>
+          </div>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="demo-label">C is first in HTML but has order: -1, so it renders last… wait, -1 is lowest = first!</div>
+        <div class="grid-preview" style="grid-template-columns: repeat(4,1fr);">
+          <div class="gp-cell c-a" style="order:2;">A (order 2)</div>
+          <div class="gp-cell c-b" style="order:3;">B (order 3)</div>
+          <div class="gp-cell c-c" style="order:-1;">C (order -1)</div>
+          <div class="gp-cell c-d" style="order:1;">D (order 1)</div>
+        </div>
+      </div>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        <pre><span class="ck-selector">.item-c</span> { <span class="ck-prop">order</span>: <span class="ck-num">-1</span>; } <span class="ck-comment">/* moves before order 0 items */</span>
+<span class="ck-selector">.item-a</span> { <span class="ck-prop">order</span>: <span class="ck-num">2</span>;  } <span class="ck-comment">/* moves after order 1 items */</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- FR UNIT -->
+  <section id="fr-unit">
+    <div class="section-label">03 — The fr unit</div>
+    <h2 class="section-title">Fractional space</h2>
+    <p class="section-desc"><code style="font-family:'DM Mono',monospace;font-size:13px;background:var(--surface2);padding:2px 7px;border-radius:4px;">fr</code> divides the remaining free space proportionally — after fixed sizes (px, %) are subtracted.</p>
+
+    <div class="prop-card">
+      <div class="demo-block">
+        <div class="demo-label">Drag to see fr in action</div>
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">
+          <label style="font-size:13px;color:var(--text-muted);">Column A: <input type="range" min="1" max="4" value="1" id="fr-a" oninput="updateFr()"> <span id="fr-a-val" style="font-family:'DM Mono',monospace;font-size:13px;">1fr</span></label>
+          <label style="font-size:13px;color:var(--text-muted);">Column B: <input type="range" min="1" max="4" value="2" id="fr-b" oninput="updateFr()"> <span id="fr-b-val" style="font-family:'DM Mono',monospace;font-size:13px;">2fr</span></label>
+          <label style="font-size:13px;color:var(--text-muted);">Column C: <input type="range" min="1" max="4" value="1" id="fr-c" oninput="updateFr()"> <span id="fr-c-val" style="font-family:'DM Mono',monospace;font-size:13px;">1fr</span></label>
+        </div>
+        <div id="fr-bar" class="fr-bar">
+          <div class="fr-seg c-a" style="flex:1;">1fr</div>
+          <div class="fr-seg c-b" style="flex:2;">2fr</div>
+          <div class="fr-seg c-c" style="flex:1;">1fr</div>
+        </div>
+        <p id="fr-caption" style="font-size:12px;color:var(--text-faint);font-family:'DM Mono',monospace;margin-top:8px;">grid-template-columns: 1fr 2fr 1fr</p>
+      </div>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        <pre><span class="ck-comment">/* fr = fraction of free space after fixed values */</span>
+<span class="ck-selector">.container</span> {
+  <span class="ck-prop">grid-template-columns</span>: <span class="ck-num">200</span><span class="ck-unit">px</span> <span class="ck-num">1</span><span class="ck-unit">fr</span> <span class="ck-num">2</span><span class="ck-unit">fr</span>;
+  <span class="ck-comment">/* 200px fixed, then remaining space: 1/3 and 2/3 */</span>
+}
+
+<span class="ck-comment">/* minmax() with fr: column is at least 200px, grows freely */</span>
+<span class="ck-selector">.container</span> {
+  <span class="ck-prop">grid-template-columns</span>: <span class="ck-val">repeat(<span class="ck-num">3</span>, minmax(<span class="ck-num">200</span><span class="ck-unit">px</span>, <span class="ck-num">1</span><span class="ck-unit">fr</span>))</span>;
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- TEMPLATE AREAS -->
+  <section id="areas">
+    <div class="section-label">04 — Template areas</div>
+    <h2 class="section-title">Name your regions</h2>
+    <p class="section-desc">Draw your layout in ASCII, then reference region names in child items.</p>
+
+    <div class="prop-card">
+      <div class="prop-header">
+        <div class="prop-badge" style="background:var(--purple-light);color:var(--purple);">grid-template-areas</div>
+        <div class="prop-info">
+          <div class="prop-desc-text">Each string in quotes = one row. Names are repeated to span multiple cells. A period <code style="font-family:'DM Mono',monospace;font-size:12px;">.</code> leaves a cell empty.</div>
+        </div>
+      </div>
+      <div class="demo-block">
+        <div class="demo-label">Classic page layout</div>
+        <div class="areas-demo">
+          <div class="gp-cell c-a" style="grid-area:hd;min-height:34px;">header</div>
+          <div class="gp-cell c-b" style="grid-area:sb;min-height:60px;">sidebar</div>
+          <div class="gp-cell c-d" style="grid-area:mn;min-height:60px;">main</div>
+          <div class="gp-cell c-e" style="grid-area:ft;min-height:34px;">footer</div>
+        </div>
+      </div>
+      <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        <pre><span class="ck-selector">.container</span> {
+  <span class="ck-prop">display</span>: <span class="ck-val">grid</span>;
+  <span class="ck-prop">grid-template-columns</span>: <span class="ck-num">140</span><span class="ck-unit">px</span> <span class="ck-num">1</span><span class="ck-unit">fr</span>;
+  <span class="ck-prop">grid-template-areas</span>:
+    <span class="ck-val">"header  header"</span>
+    <span class="ck-val">"sidebar main  "</span>
+    <span class="ck-val">"footer  footer"</span>;
+}
+
+<span class="ck-selector">.header</span>  { <span class="ck-prop">grid-area</span>: <span class="ck-val">header</span>;  }
+<span class="ck-selector">.sidebar</span> { <span class="ck-prop">grid-area</span>: <span class="ck-val">sidebar</span>; }
+<span class="ck-selector">.main</span>    { <span class="ck-prop">grid-area</span>: <span class="ck-val">main</span>;    }
+<span class="ck-selector">.footer</span>  { <span class="ck-prop">grid-area</span>: <span class="ck-val">footer</span>;  }</pre>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- INTERACTIVE SPAN DEMO -->
+  <section id="interactive">
+    <div class="section-label">05 — Interactive playground</div>
+    <h2 class="section-title">Try grid-column & grid-row</h2>
+    <p class="section-desc">Move item A around a 4×3 grid to see the line numbers in action.</p>
+
+    <div class="prop-card">
+      <div class="demo-block">
+        <div style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:14px;">
+          <div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">grid-column-start</div>
+            <div style="display:flex;gap:6px;">
+              <button class="tab-btn active" onclick="setItemPos('cs',1,this)">1</button>
+              <button class="tab-btn" onclick="setItemPos('cs',2,this)">2</button>
+              <button class="tab-btn" onclick="setItemPos('cs',3,this)">3</button>
+              <button class="tab-btn" onclick="setItemPos('cs',4,this)">4</button>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">column span</div>
+            <div style="display:flex;gap:6px;">
+              <button class="tab-btn active" onclick="setItemPos('csp',1,this)">1</button>
+              <button class="tab-btn" onclick="setItemPos('csp',2,this)">2</button>
+              <button class="tab-btn" onclick="setItemPos('csp',3,this)">3</button>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">grid-row-start</div>
+            <div style="display:flex;gap:6px;">
+              <button class="tab-btn active" onclick="setItemPos('rs',1,this)">1</button>
+              <button class="tab-btn" onclick="setItemPos('rs',2,this)">2</button>
+              <button class="tab-btn" onclick="setItemPos('rs',3,this)">3</button>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">row span</div>
+            <div style="display:flex;gap:6px;">
+              <button class="tab-btn active" onclick="setItemPos('rsp',1,this)">1</button>
+              <button class="tab-btn" onclick="setItemPos('rsp',2,this)">2</button>
+            </div>
+          </div>
+        </div>
+        <div id="pg-grid" class="grid-preview" style="grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,48px);">
+          <div class="gp-cell c-a" id="pg-a" style="grid-column:1/span 1;grid-row:1/span 1;">A</div>
+          <div class="gp-cell c-b">B</div>
+          <div class="gp-cell c-c">C</div>
+          <div class="gp-cell c-d">D</div>
+          <div class="gp-cell c-e">E</div>
+          <div class="gp-cell c-f">F</div>
+          <div class="gp-cell c-g">G</div>
+          <div class="gp-cell c-a" style="opacity:0.3;">H</div>
+          <div class="gp-cell c-b" style="opacity:0.3;">I</div>
+          <div class="gp-cell c-c" style="opacity:0.3;">J</div>
+          <div class="gp-cell c-d" style="opacity:0.3;">K</div>
+        </div>
+        <p id="pg-code" style="font-size:12px;font-family:'DM Mono',monospace;color:var(--text-muted);margin-top:10px;">.item-a { grid-column: 1 / span 1; grid-row: 1 / span 1; }</p>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- CHEATSHEET -->
+  <section id="cheatsheet">
+    <div class="section-label">06 — Quick reference</div>
+    <h2 class="section-title">All properties at a glance</h2>
+    <p class="section-desc">Every property, grouped and color-coded.</p>
+
+    <div class="prop-card">
+      <div style="padding: 1.25rem 1.5rem;">
+        <div style="font-size:12px;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:10px;">Container</div>
+
+        <div class="cheat-row">
+          <span class="cheat-prop" style="background:var(--blue-light);color:var(--blue);">grid-template-columns</span>
+          <span class="cheat-arrow">→</span>
+          <div class="cheat-vals"><span class="cheat-val">repeat(3,1fr)</span><span class="cheat-val">200px 1fr</span><span class="cheat-val">auto</span><span class="cheat-val">minmax(100px,1fr)</span></div>
+        </div>
+        <div class="cheat-row">
+          <span class="cheat-prop" style="background:var(--blue-light);color:var(--blue);">grid-template-rows</span>
+          <span class="cheat-arrow">→</span>
+          <div class="cheat-vals"><span class="cheat-val">100px auto</span><span class="cheat-val">repeat(2,60px)</span><span class="cheat-val">1fr 2fr</span></div>
+        </div>
+        <div class="cheat-row">
+          <span class="cheat-prop" style="background:var(--purple-light);color:var(--purple);">grid-template-areas</span>
+          <span class="cheat-arrow">→</span>
+          <div class="cheat-vals"><span class="cheat-val">"hd hd" "sb mn"</span><span class="cheat-val">". footer ."</span></div>
+        </div>
+        <div class="cheat-row">
+          <span class="cheat-prop" style="background:var(--teal-light);color:var(--teal);">gap</span>
+          <span class="cheat-arrow">→</span>
+          <div class="cheat-vals"><span class="cheat-val">16px</span><span class="cheat-val">1rem 2rem</span></div>
+        </div>
+        <div class="cheat-row">
+          <span class="cheat-prop" style="background:var(--coral-light);color:var(--coral);">justify-items</span>
+          <span class="cheat-arrow">→</span>
+          <div class="cheat-vals"><span class="cheat-val">start</span><span class="cheat-val">end</span><span class="cheat-val">center</span><span class="cheat-val">stretch</span></div>
+        </div>
+        <div class="cheat-row">
+          <span class="cheat-prop" style="background:var(--coral-light);color:var(--coral);">align-items</span>
+          <span class="cheat-arrow">→</span>
+          <div class="cheat-vals"><span class="cheat-val">start</span><span class="cheat-val">end</span><span class="cheat-val">center</span><span class="cheat-val">stretch</span></div>
+        </div>
+        <div class="cheat-row">
+          <span class="cheat-prop" style="background:var(--coral-light);color:var(--coral);">place-items</span>
+          <span class="cheat-arrow">→</span>
+          <div class="cheat-vals"><span class="cheat-val">center</span><span class="cheat-val">start end</span></div>
+        </div>
+        <div class="cheat-row">
+          <span class="cheat-prop" style="background:var(--amber-light);color:var(--amber);">justify-content</span>
+          <span class="cheat-arrow">→</span>
+          <div class="cheat-vals"><span class="cheat-val">start</span><span class="cheat-val">center</span><span class="cheat-val">space-between</span><span class="cheat-val">space-around</span></div>
+        </div>
+        <div class="cheat-row">
+          <span class="cheat-prop" style="background:var(--amber-light);color:var(--amber);">align-content</span>
+          <span class="cheat-arrow">→</span>
+          <div class="cheat-vals"><span class="cheat-val">start</span><span class="cheat-val">center</span><span class="cheat-val">space-between</span></div>
+        </div>
+        <div class="cheat-row">
+          <span class="cheat-prop" style="background:var(--amber-light);color:var(--amber);">place-content</span>
+          <span class="cheat-arrow">→</span>
+          <div class="cheat-vals"><span class="cheat-val">center</span><span class="cheat-val">start space-between</span></div>
+        </div>
+
+        <div style="font-size:12px;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em;margin:20px 0 10px;">Item</div>
+
+        <div class="cheat-row">
+          <span class="cheat-prop" style="background:var(--green-light);color:var(--green);">grid-column</span>
+          <span class="cheat-arrow">→</span>
+          <div class="cheat-vals"><span class="cheat-val">1 / 3</span><span class="cheat-val">2 / span 2</span><span class="cheat-val">1 / -1</span><span class="cheat-val">span 3</span></div>
+        </div>
+        <div class="cheat-row">
+          <span class="cheat-prop" style="background:var(--green-light);color:var(--green);">grid-row</span>
+          <span class="cheat-arrow">→</span>
+          <div class="cheat-vals"><span class="cheat-val">1 / 3</span><span class="cheat-val">2 / span 2</span><span class="cheat-val">1 / -1</span></div>
+        </div>
+        <div class="cheat-row">
+          <span class="cheat-prop" style="background:var(--purple-light);color:var(--purple);">grid-area</span>
+          <span class="cheat-arrow">→</span>
+          <div class="cheat-vals"><span class="cheat-val">header</span><span class="cheat-val">sidebar</span><span class="cheat-val">main</span></div>
+        </div>
+        <div class="cheat-row">
+          <span class="cheat-prop" style="background:var(--pink-light);color:var(--pink);">justify-self</span>
+          <span class="cheat-arrow">→</span>
+          <div class="cheat-vals"><span class="cheat-val">start</span><span class="cheat-val">end</span><span class="cheat-val">center</span><span class="cheat-val">stretch</span></div>
+        </div>
+        <div class="cheat-row">
+          <span class="cheat-prop" style="background:var(--pink-light);color:var(--pink);">align-self</span>
+          <span class="cheat-arrow">→</span>
+          <div class="cheat-vals"><span class="cheat-val">start</span><span class="cheat-val">end</span><span class="cheat-val">center</span><span class="cheat-val">stretch</span></div>
+        </div>
+        <div class="cheat-row">
+          <span class="cheat-prop" style="background:var(--pink-light);color:var(--pink);">place-self</span>
+          <span class="cheat-arrow">→</span>
+          <div class="cheat-vals"><span class="cheat-val">center</span><span class="cheat-val">end center</span></div>
+        </div>
+        <div class="cheat-row" style="border-bottom:none;">
+          <span class="cheat-prop" style="background:var(--blue-light);color:var(--blue);">order</span>
+          <span class="cheat-arrow">→</span>
+          <div class="cheat-vals"><span class="cheat-val">-1</span><span class="cheat-val">0</span><span class="cheat-val">1</span><span class="cheat-val">2</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-wrap -->
+
+<script>
+  const gtcConfigs = [
+    { cols: 'repeat(3,1fr)', code: `<span class="ck-selector">.container</span> {\n  <span class="ck-prop">display</span>: <span class="ck-val">grid</span>;\n  <span class="ck-prop">grid-template-columns</span>: <span class="ck-val">repeat(<span class="ck-num">3</span>, <span class="ck-num">1</span><span class="ck-unit">fr</span>)</span>; <span class="ck-comment">/* 3 equal columns */</span>\n}` },
+    { cols: '200px 1fr 1fr', code: `<span class="ck-selector">.container</span> {\n  <span class="ck-prop">display</span>: <span class="ck-val">grid</span>;\n  <span class="ck-prop">grid-template-columns</span>: <span class="ck-num">200</span><span class="ck-unit">px</span> <span class="ck-num">1</span><span class="ck-unit">fr</span> <span class="ck-num">1</span><span class="ck-unit">fr</span>; <span class="ck-comment">/* fixed + 2 fluid */</span>\n}` },
+    { cols: 'auto 1fr auto', code: `<span class="ck-selector">.container</span> {\n  <span class="ck-prop">display</span>: <span class="ck-val">grid</span>;\n  <span class="ck-prop">grid-template-columns</span>: <span class="ck-val">auto</span> <span class="ck-num">1</span><span class="ck-unit">fr</span> <span class="ck-val">auto</span>; <span class="ck-comment">/* sidebar-fluid-sidebar */</span>\n}` },
+    { cols: 'repeat(4,minmax(60px,1fr))', code: `<span class="ck-selector">.container</span> {\n  <span class="ck-prop">display</span>: <span class="ck-val">grid</span>;\n  <span class="ck-prop">grid-template-columns</span>: <span class="ck-val">repeat(<span class="ck-num">4</span>, minmax(<span class="ck-num">60</span><span class="ck-unit">px</span>, <span class="ck-num">1</span><span class="ck-unit">fr</span>))</span>;\n  <span class="ck-comment">/* each col: min 60px, grows equally */</span>\n}` },
+  ];
+
+  function switchTab(btn, group) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const idx = Array.from(parent.children).indexOf(btn);
+    if (group === 'gtc') {
+      const c = gtcConfigs[idx];
+      document.getElementById('gtc-preview').style.gridTemplateColumns = c.cols;
+      document.getElementById('gtc-code').innerHTML = c.code;
+    }
+  }
+
+  function switchGap(btn, val) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('gap-preview').style.gap = val;
+  }
+
+  function updateFr() {
+    const a = +document.getElementById('fr-a').value;
+    const b = +document.getElementById('fr-b').value;
+    const c = +document.getElementById('fr-c').value;
+    document.getElementById('fr-a-val').textContent = a + 'fr';
+    document.getElementById('fr-b-val').textContent = b + 'fr';
+    document.getElementById('fr-c-val').textContent = c + 'fr';
+    const segs = document.getElementById('fr-bar').children;
+    segs[0].style.flex = a; segs[0].textContent = a + 'fr';
+    segs[1].style.flex = b; segs[1].textContent = b + 'fr';
+    segs[2].style.flex = c; segs[2].textContent = c + 'fr';
+    document.getElementById('fr-caption').textContent = `grid-template-columns: ${a}fr ${b}fr ${c}fr`;
+  }
+
+  const pgState = { cs: 1, csp: 1, rs: 1, rsp: 1 };
+  function setItemPos(key, val, btn) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    pgState[key] = val;
+    const el = document.getElementById('pg-a');
+    const cs = pgState.cs, csp = Math.min(pgState.csp, 5 - cs);
+    const rs = pgState.rs, rsp = Math.min(pgState.rsp, 4 - rs);
+    el.style.gridColumn = `${cs} / span ${csp}`;
+    el.style.gridRow = `${rs} / span ${rsp}`;
+    document.getElementById('pg-code').textContent = `.item-a { grid-column: ${cs} / span ${csp}; grid-row: ${rs} / span ${rsp}; }`;
+  }
+
+  function copyCode(btn) {
+    const pre = btn.nextElementSibling;
+    const text = pre.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('copied'); }, 1800);
+    });
+  }
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id], div.hero');
+  const navLinks = document.querySelectorAll('nav a:not(.logo)');
+  const sectionIds = ['container','items','fr-unit','areas','interactive','cheatsheet'];
+  window.addEventListener('scroll', () => {
+    let current = '';
+    document.querySelectorAll('section[id]').forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 80) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>
